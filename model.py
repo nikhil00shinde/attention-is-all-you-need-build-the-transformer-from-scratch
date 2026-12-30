@@ -26,8 +26,17 @@ def build_id_to_token_vocab(token_to_id):
         ids.setdefault(v,k)
     return ids
 
-# Step 3 - encode_sentence_to_ids (not yet solved)
-# TODO: implement
+# Step 3 - encode_sentence_to_ids
+def encode_sentence_to_ids(sentence, token_to_id, unk_token='<unk>'):
+    # TODO: convert whitespace tokens of `sentence` to ids via `token_to_id`, using `unk_token`'s id for OOV
+    ans = []
+    sen = sentence.split(" ")
+    for s in sen:
+        if s in token_to_id:
+            ans.append(token_to_id[s])
+        elif len(s) > 0:
+            ans.append(token_to_id[unk_token])
+    return ans
 
 # Step 4 - decode_ids_to_tokens (not yet solved)
 # TODO: implement
