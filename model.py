@@ -7,24 +7,14 @@ Assembled from your step-by-step solutions.
 import numpy as np
 
 # Step 1 - build_token_to_id_vocab
-from collections import defaultdict
 def build_token_to_id_vocab(sentences, specials=('<pad>', '<bos>', '<eos>', '<unk>')):
-    # TODO: build a token-to-id dict with specials first, then corpus tokens in first-seen order.
-    st = set()
-    cnt = 0
     tokens = {}
     for sp in specials:
-        tokens[sp] = cnt 
-        st.add(sp)
-        cnt += 1
-    
+        tokens.setdefault(sp, len(tokens))
+
     for sentence in sentences:
-        sen = sentence.split(" ")
-        for s in sen:
-            if s not in st:
-                tokens[s] = cnt 
-                cnt  += 1
-                st.add(s)
+        for token in sentence.split():
+            tokens.setdefault(token, len(tokens))
 
     return tokens
 
